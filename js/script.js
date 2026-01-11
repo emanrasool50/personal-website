@@ -41,6 +41,12 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+
+    // Initialize typing animation
+    initTypingAnimation();
+
+    // Initialize scroll animations for cards
+    initScrollAnimations();
 });
 
 // ===================================
@@ -151,6 +157,69 @@ scrollTopButton.addEventListener('click', function() {
 */
 
 // ===================================
+// TYPING ANIMATION
+// ===================================
+
+/**
+ * Creates a typing animation effect for the name in the hero section.
+ */
+function initTypingAnimation() {
+    const textElement = document.getElementById('typing-text');
+    const text = 'Eman Rasool';
+    let charIndex = 0;
+
+    function typeCharacter() {
+        if (charIndex < text.length) {
+            textElement.textContent += text.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeCharacter, 150); // Adjust typing speed here (milliseconds per character)
+        }
+    }
+
+    // Start typing after a brief delay
+    setTimeout(typeCharacter, 500);
+}
+
+// ===================================
+// SCROLL ANIMATIONS FOR CARDS
+// ===================================
+
+/**
+ * Animates cards when they scroll into view using Intersection Observer API.
+ */
+function initScrollAnimations() {
+    // Select all cards that should animate on scroll
+    const cards = document.querySelectorAll('.interest-card, .project-card');
+
+    // Configure the Intersection Observer
+    const observerOptions = {
+        threshold: 0.1, // Trigger when 10% of the element is visible
+        rootMargin: '0px 0px -50px 0px' // Start animation slightly before element is fully in view
+    };
+
+    // Create the observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                // Add a staggered delay for multiple cards
+                setTimeout(() => {
+                    entry.target.classList.add('animate-in');
+                }, index * 100); // 100ms delay between each card
+
+                // Stop observing this element once animated
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observe each card
+    cards.forEach(card => {
+        card.classList.add('animate-on-scroll'); // Add initial state
+        observer.observe(card);
+    });
+}
+
+// ===================================
 // NOTES FOR FUTURE ENHANCEMENTS
 // ===================================
 
@@ -167,10 +236,7 @@ scrollTopButton.addEventListener('click', function() {
  * 3. Project Filters:
  *    - Filter projects by category (tech, finance, etc.)
  *
- * 4. Fade-in Animations:
- *    - Use Intersection Observer API to animate elements as they enter viewport
- *
- * 5. Dark Mode Toggle:
+ * 4. Dark Mode Toggle:
  *    - Add a button to switch between light and dark themes
  *    - Store user preference in localStorage
  */

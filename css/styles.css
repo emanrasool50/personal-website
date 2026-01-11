@@ -224,6 +224,81 @@ section {
     padding: var(--spacing-xl) 0;
     text-align: center;
     background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-light) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated background shapes */
+.hero-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--primary-color);
+    top: -100px;
+    right: -50px;
+    animation: float 8s ease-in-out infinite;
+}
+
+.shape-2 {
+    width: 200px;
+    height: 200px;
+    background: var(--primary-light);
+    bottom: -50px;
+    left: -50px;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+.shape-3 {
+    width: 150px;
+    height: 150px;
+    background: var(--primary-dark);
+    top: 50%;
+    right: 10%;
+    animation: float 7s ease-in-out infinite;
+}
+
+.shape-4 {
+    width: 250px;
+    height: 250px;
+    background: var(--primary-color);
+    bottom: 20%;
+    left: 15%;
+    animation: float 9s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+    }
+    25% {
+        transform: translateY(-20px) translateX(10px);
+    }
+    50% {
+        transform: translateY(-10px) translateX(-10px);
+    }
+    75% {
+        transform: translateY(-30px) translateX(5px);
+    }
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
 }
 
 .hero h1 {
@@ -241,6 +316,22 @@ section {
     font-size: 1.1rem;
     color: var(--text-gray);
     margin-bottom: var(--spacing-md);
+}
+
+/* Typing animation */
+.typing-cursor {
+    color: var(--primary-color);
+    animation: blink 0.7s infinite;
+    font-weight: 400;
+}
+
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
 }
 
 /* Call-to-action button */
@@ -309,6 +400,19 @@ section {
     transition: transform var(--transition-medium), box-shadow var(--transition-medium);
 }
 
+/* Scroll animation initial state */
+.interest-card.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Scroll animation active state */
+.interest-card.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .interest-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 20px var(--shadow-medium);
@@ -353,6 +457,19 @@ section {
     box-shadow: 0 4px 12px var(--shadow-light);
     position: relative;
     transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+/* Scroll animation initial state */
+.project-card.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Scroll animation active state */
+.project-card.animate-in {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .project-card:hover {
