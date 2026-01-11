@@ -1,0 +1,627 @@
+/* ===================================
+   PERSONAL WEBSITE STYLESHEET
+   Eman Rasool | Bryn Mawr College
+
+   TABLE OF CONTENTS:
+   1. CSS Variables
+   2. CSS Reset & Base Styles
+   3. Typography
+   4. Layout & Container
+   5. Navigation
+   6. Hero Section
+   7. About Section
+   8. Interests Section
+   9. Projects Section
+   10. Resume Section
+   11. Contact Section
+   12. Footer
+   13. Responsive Design (Media Queries)
+   =================================== */
+
+/* ===================================
+   1. CSS VARIABLES
+   =================================== */
+:root {
+    /* Color Palette */
+    --primary-color: #2d6a4f;      /* Forest Green - main accent */
+    --primary-dark: #1b4332;       /* Darker green for hovers */
+    --primary-light: #52b788;      /* Lighter green for accents */
+
+    --bg-white: #ffffff;           /* Pure white background */
+    --bg-light: #f8f9fa;           /* Light gray background */
+    --bg-dark: #212529;            /* Dark background for footer */
+
+    --text-dark: #212529;          /* Primary text color */
+    --text-gray: #6c757d;          /* Secondary text color */
+    --text-light: #adb5bd;         /* Tertiary text color */
+
+    --border-color: #dee2e6;       /* Border and divider color */
+    --shadow-light: rgba(0, 0, 0, 0.1);   /* Subtle shadow */
+    --shadow-medium: rgba(0, 0, 0, 0.15);  /* Medium shadow */
+
+    /* Typography */
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* Spacing System */
+    --spacing-xs: 0.5rem;    /* 8px */
+    --spacing-sm: 1rem;      /* 16px */
+    --spacing-md: 2rem;      /* 32px */
+    --spacing-lg: 4rem;      /* 64px */
+    --spacing-xl: 6rem;      /* 96px */
+
+    /* Layout */
+    --container-max-width: 1200px;
+    --nav-height: 70px;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+}
+
+/* ===================================
+   2. CSS RESET & BASE STYLES
+   =================================== */
+
+/* Apply border-box to all elements for easier sizing calculations */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Smooth scrolling behavior for anchor links */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height); /* Offset for fixed navbar */
+}
+
+/* Base body styles */
+body {
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    background-color: var(--bg-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove list styling */
+ul, ol {
+    list-style: none;
+}
+
+/* Remove default link styling */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===================================
+   3. TYPOGRAPHY
+   =================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+}
+
+h1 {
+    font-size: 2.5rem;      /* 40px */
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2rem;        /* 32px */
+    color: var(--primary-color);
+}
+
+h3 {
+    font-size: 1.5rem;      /* 24px */
+}
+
+p {
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.7;
+}
+
+/* ===================================
+   4. LAYOUT & CONTAINER
+   =================================== */
+
+/* Container centers content and sets max width */
+.container {
+    max-width: var(--container-max-width);
+    margin: 0 auto; /* Centers the container */
+    padding: 0 var(--spacing-sm); /* Prevents content from touching edges on mobile */
+}
+
+/* Sections have consistent vertical spacing */
+section {
+    padding: var(--spacing-lg) 0;
+}
+
+/* ===================================
+   5. NAVIGATION
+   =================================== */
+
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    background-color: var(--bg-white);
+    box-shadow: 0 2px 8px var(--shadow-light);
+    z-index: 1000; /* Ensures nav stays on top */
+}
+
+.nav-container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+    height: 100%;
+
+    /* Flexbox for horizontal layout */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    transition: color var(--transition-fast);
+}
+
+.nav-logo:hover {
+    color: var(--primary-dark);
+}
+
+.nav-menu {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-gray);
+    transition: color var(--transition-fast);
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+/* Underline effect on active link */
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+}
+
+/* ===================================
+   6. HERO SECTION
+   =================================== */
+
+.hero {
+    /* Add top margin to account for fixed navbar */
+    margin-top: var(--nav-height);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-light) 100%);
+}
+
+.hero h1 {
+    margin-bottom: var(--spacing-xs);
+    font-size: 3rem;
+}
+
+.hero .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-gray);
+    margin-bottom: var(--spacing-xs);
+}
+
+.hero .interests-tagline {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Call-to-action button */
+.cta-button {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-medium);
+    box-shadow: 0 4px 12px var(--shadow-light);
+}
+
+.cta-button:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--shadow-medium);
+}
+
+/* ===================================
+   7. ABOUT SECTION
+   =================================== */
+
+.about {
+    background-color: var(--bg-light);
+}
+
+.about h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.about-text {
+    max-width: 800px; /* Readable line length */
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+/* ===================================
+   8. INTERESTS SECTION
+   =================================== */
+
+.interests h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Flexbox container for interest cards */
+.interests-cards {
+    display: flex;
+    flex-direction: column; /* Stack on mobile */
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.interest-card {
+    background-color: var(--bg-white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 12px var(--shadow-light);
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.interest-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px var(--shadow-medium);
+}
+
+.interest-card h3 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.interest-card p {
+    color: var(--text-gray);
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* ===================================
+   9. PROJECTS SECTION
+   =================================== */
+
+.projects {
+    background-color: var(--bg-light);
+}
+
+.projects h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Flexbox grid for project cards */
+.projects-grid {
+    display: flex;
+    flex-direction: column; /* Stack on mobile */
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.project-card {
+    background-color: var(--bg-white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 12px var(--shadow-light);
+    position: relative;
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px var(--shadow-medium);
+}
+
+/* Coming soon badge positioned in top-right corner */
+.coming-soon-badge {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.project-card h3 {
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-sm);
+    margin-top: var(--spacing-xs); /* Space for badge */
+}
+
+.project-card p {
+    color: var(--text-gray);
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* ===================================
+   10. RESUME SECTION
+   =================================== */
+
+.resume {
+    text-align: center;
+}
+
+.resume h2 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.resume-text {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Disabled button styling */
+.resume-button {
+    padding: 0.875rem 2rem;
+    background-color: var(--text-light);
+    color: var(--bg-white);
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* When resume is added, change to this active state:
+.resume-button:not(:disabled) {
+    background-color: var(--primary-color);
+    cursor: pointer;
+    opacity: 1;
+    transition: all var(--transition-medium);
+}
+
+.resume-button:not(:disabled):hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+*/
+
+/* ===================================
+   11. CONTACT SECTION
+   =================================== */
+
+.contact {
+    background-color: var(--bg-light);
+}
+
+.contact h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Flexbox column layout for contact links */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--bg-white);
+    border-radius: var(--radius-md);
+    box-shadow: 0 2px 8px var(--shadow-light);
+    transition: all var(--transition-medium);
+}
+
+/* Active email link styles */
+a.contact-link {
+    cursor: pointer;
+}
+
+a.contact-link:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px var(--shadow-medium);
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+}
+
+/* Disabled link styles for placeholders */
+.contact-link.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+}
+
+.contact-label {
+    font-weight: 600;
+    min-width: 80px;
+}
+
+.contact-value {
+    color: var(--text-gray);
+}
+
+a.contact-link:hover .contact-value {
+    color: var(--bg-white);
+}
+
+.coming-soon-text {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* ===================================
+   12. FOOTER
+   =================================== */
+
+footer {
+    background-color: var(--bg-dark);
+    color: var(--bg-white);
+    padding: var(--spacing-md) 0;
+    text-align: center;
+}
+
+footer p {
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-light);
+}
+
+footer p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===================================
+   13. RESPONSIVE DESIGN (MEDIA QUERIES)
+   =================================== */
+
+/* Tablet and above (768px) */
+@media (min-width: 768px) {
+    /* Typography adjustments */
+    h1 {
+        font-size: 3rem;
+    }
+
+    h2 {
+        font-size: 2.25rem;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    /* Container padding increase */
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+
+    /* Section padding increase */
+    section {
+        padding: var(--spacing-xl) 0;
+    }
+
+    /* Interests cards side by side */
+    .interests-cards {
+        flex-direction: row;
+    }
+
+    .interest-card {
+        flex: 1; /* Equal width cards */
+    }
+
+    /* Projects grid - 2 columns */
+    .projects-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .project-card {
+        flex: 0 0 calc(50% - var(--spacing-sm)); /* 2 columns with gap */
+    }
+}
+
+/* Desktop and above (1024px) */
+@media (min-width: 1024px) {
+    /* Typography adjustments */
+    .hero h1 {
+        font-size: 4rem;
+    }
+
+    /* Navigation menu spacing */
+    .nav-menu {
+        gap: var(--spacing-lg);
+    }
+
+    /* Hero section padding */
+    .hero {
+        padding: 8rem 0;
+    }
+
+    /* Projects grid - 3 columns */
+    .project-card {
+        flex: 0 0 calc(33.333% - var(--spacing-md)); /* 3 columns with gap */
+    }
+
+    /* Section padding increase */
+    section {
+        padding: 6rem 0;
+    }
+}
+
+/* Large desktop (1440px+) */
+@media (min-width: 1440px) {
+    :root {
+        --container-max-width: 1400px;
+    }
+}
+
+/* Mobile menu improvements for very small screens */
+@media (max-width: 480px) {
+    .nav-menu {
+        gap: var(--spacing-sm);
+    }
+
+    .nav-link {
+        font-size: 0.85rem;
+    }
+
+    .hero h1 {
+        font-size: 2.25rem;
+    }
+}
